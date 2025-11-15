@@ -1,0 +1,38 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TP1", "TP1", "{482686D7-34D1-32AB-C5FC-B66EB6E347B3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TP2", "TP2", "{835A1E0C-6D5A-F86B-72FF-66EA99570E09}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PdfParserApi", "TP1\PdfParserApi\PdfParserApi.csproj", "{A9BD98B7-C576-2C3A-93D7-BBA712A08255}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BgeM3Demo", "TP2\BgeM3Demo_real_tokenizer\BgeM3Demo.csproj", "{88E36CDC-EC16-B226-612A-677A1A13026D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A9BD98B7-C576-2C3A-93D7-BBA712A08255}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A9BD98B7-C576-2C3A-93D7-BBA712A08255}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A9BD98B7-C576-2C3A-93D7-BBA712A08255}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A9BD98B7-C576-2C3A-93D7-BBA712A08255}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88E36CDC-EC16-B226-612A-677A1A13026D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88E36CDC-EC16-B226-612A-677A1A13026D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88E36CDC-EC16-B226-612A-677A1A13026D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88E36CDC-EC16-B226-612A-677A1A13026D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A9BD98B7-C576-2C3A-93D7-BBA712A08255} = {482686D7-34D1-32AB-C5FC-B66EB6E347B3}
+		{88E36CDC-EC16-B226-612A-677A1A13026D} = {835A1E0C-6D5A-F86B-72FF-66EA99570E09}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4694A2B8-CB9C-45F7-AA67-2473D102357F}
+	EndGlobalSection
+EndGlobal

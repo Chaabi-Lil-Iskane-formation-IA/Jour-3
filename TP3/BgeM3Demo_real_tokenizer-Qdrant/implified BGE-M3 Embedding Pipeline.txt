@@ -1,0 +1,47 @@
+┌────────────────────────────────────────────────────────────────┐
+│                       1️⃣ User Input                           │
+│     "Bonjour du Maroc!"                                        │
+└────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌────────────────────────────────────────────────────────────────┐
+│                      2️⃣ Tokenizer                              │
+│   - Uses SentencePiece + tokenizer.json                         │
+│   - Converts text → tokens → integer IDs                        │
+│     Example: "Bonjour du Maroc!" → [2104, 43, 829, 372, 2]      │
+│   - Builds attention_mask = [1, 1, 1, 1, 1]                     │
+│   - Output → tensors: input_ids, attention_mask                 │
+└────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌────────────────────────────────────────────────────────────────┐
+│                 3️⃣ ONNX Runtime Inference                      │
+│   - Loads BGE-M3 model (model.onnx + model.onnx.data)           │
+│   - Feeds input_ids + attention_mask                            │
+│   - Runs through 20+ transformer layers                         │
+│   - Each layer applies attention, feed-forward, normalization   │
+│   - Output: internal contextual token embeddings                │
+└────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌────────────────────────────────────────────────────────────────┐
+│                4️⃣ Embedding Head (Pooling)                     │
+│   - Aggregates all token vectors → one vector for whole text    │
+│   - Usually takes CLS token or mean pooling                     │
+│   - Output: dense embedding vector (size 1024)                  │
+└────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌────────────────────────────────────────────────────────────────┐
+│                 5️⃣ Post-processing (optional)                  │
+│   - Normalize vector (L2 norm) for cosine similarity            │
+│   - Apply prefixes ("query:" / "passage:") for RAG alignment    │
+│   - Optionally store in Vector DB (Qdrant, Chroma, etc.)        │
+└────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌────────────────────────────────────────────────────────────────┐
+│                 ✅ Final Embedding Result                       │
+│   - 1024 float numbers (semantic representation of the text)    │
+│   - Example: [0.043, -0.12, 0.55, ...]                         │
+└────────────────────────────────────────────────────────────────┘
